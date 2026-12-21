@@ -51,4 +51,10 @@ describe("Maintenance API", () => {
     expect(response.status).toBe(400);
     expect(response.body.error).toBe("Task description is required.");
   });
+
+  it("does not disclose the Express version header", async () => {
+    const response = await request(app).get("/health");
+
+    expect(response.headers["x-powered-by"]).toBeUndefined();
+  });
 });

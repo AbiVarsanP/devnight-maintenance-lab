@@ -4,6 +4,7 @@ import { createTask, type MaintenanceTask } from "./tasks.js";
 export const app = express();
 export const tasks: MaintenanceTask[] = [];
 
+app.disable("x-powered-by");
 app.use(express.json());
 
 app.get("/health", (_request: Request, response: Response) => {
